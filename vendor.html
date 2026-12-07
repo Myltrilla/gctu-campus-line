@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vendor Dashboard - ChopFast</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f6fb}
+header{background:#0a1f44;color:#fff;padding:20px;text-align:center}
+.container{max-width:800px;margin:auto;padding:15px}
+.stats{display:flex;gap:10px;margin-bottom:15px}
+.stat{flex:1;background:#fff;padding:15px;border-radius:14px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.05)}
+.stat b{font-size:24px;display:block}
+.card{background:#fff;padding:16px;border-radius:16px;margin-bottom:12px;box-shadow:0 4px 10px rgba(0,0,0,.05)}
+.order-head{display:flex;justify-content:space-between}
+.badge{padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.cooking{background:#fff3cd;color:#856404}
+.ready{background:#d4edda;color:#155724}
+button{border:none;padding:10px 14px;border-radius:20px;font-weight:700;cursor:pointer;margin-top:10px;margin-right:5px}
+.btn-ready{background:#28a745;color:#fff}
+.btn-done{background:#0a1f44;color:#fff}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1>🍛 ChopFast Vendor</h1><p>Mama Esi Waakye Joint • Tesano</p></header>
+<div class="container">
+<div class="stats">
+<div class="stat"><b id="total">3</b><span>Today Orders</span></div>
+<div class="stat"><b>GHC 95</b><span>Today Sales</span></div>
+<div class="stat"><b>2</b><span>Cooking Now</span></div>
+</div>
+
+<div class="card">
+<h3>➕ Add New Order (Test Mode)</h3>
+<input id="cName" placeholder="Customer Name e.g. Kwame">
+<input id="cItem" placeholder="Item e.g. Waakye + Chicken - GHC 30">
+<button class="btn-ready" onclick="addOrder()">Add Order</button>
+<p style="font-size:12px;color:#666;margin-top:8px">In real life, orders come automatically from WhatsApp. For your demo, add them here.</p>
+</div>
+
+<div id="orders"></div>
+<a href="index.html" style="display:block;text-align:center;margin-top:15px;color:#0a1f44;font-weight:700">← Back to Student App</a>
+</div>
+
+<script>
+let orders=[
+{name:"Kwame - L200 ICT", item:"Waakye + Chicken - GHC 30", time:"12:30 Break", status:"Cooking"},
+{name:"Ama - L100 Business", item:"Jollof + Chicken - GHC 35", time:"12:30 Break", status:"Cooking"},
+{name:"Yaw - L300 CS", item:"Shawarma - GHC 40", time:"10:30 Break", status:"Ready"},
+];
+function render(){
+document.getElementById('orders').innerHTML=orders.map((o,i)=>`
+<div class="card">
+<div class="order-head"><b>${o.name}</b><span class="badge ${o.status==='Ready'?'ready':'cooking'}">${o.status==='Ready'?'✅ READY':'🍳 '+o.status}</span></div>
+<p style="margin-top:8px">${o.item}<br><small>Pickup: ${o.time}</small></p>
+${o.status==='Cooking'?`<button class="btn-ready" onclick="markReady(${i})">Mark as READY ✅</button>`:``}
+<button class="btn-done" onclick="done(${i})">Mark Picked Up</button>
+</div>`).join('');
+document.getElementById('total').innerText=orders.length;
+}
+function markReady(i){orders[i].status='Ready';render();alert('Student notified: Your food is READY!');}
+function done(i){orders.splice(i,1);render();}
+function addOrder(){
+let n=document.getElementById('cName').value||'New Student';
+let it=document.getElementById('cItem').value||'Waakye - GHC 30';
+orders.unshift({name:n,item:it,time:'12:30 Break',status:'Cooking'});render();
+}
+render();
+</script>
+</body>
+</html>
