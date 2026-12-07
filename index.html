@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCTU Campus Hub - Chop & Learn</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f6fb;color:#111}
+header{background:#0a1f44;color:#fff;padding:20px;text-align:center}
+header h1{font-size:28px}
+header p{opacity:.8;margin-top:5px}
+.nav{display:flex;gap:10px;justify-content:center;padding:15px}
+.nav button{padding:12px 20px;border:none;border-radius:20px;font-weight:700;cursor:pointer;font-size:15px}
+.btn-food{background:#ff6b00;color:#fff}
+.btn-study{background:#7c3aed;color:#fff}
+.btn-active{outline:3px solid #111}
+.container{max-width:1000px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:15px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.vendor{display:flex;gap:12px;align-items:center}
+.vendor img{width:70px;height:70px;border-radius:12px;object-fit:cover}
+.badge{background:#e6ffe6;color:#0a7a2a;padding:4px 8px;border-radius:10px;font-size:12px;font-weight:700}
+.menu-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #eee}
+.menu-item button{background:#0a1f44;color:#fff;border:none;padding:8px 14px;border-radius:20px;cursor:pointer}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:8px}
+.ask-btn{background:#7c3aed;color:#fff;border:none;padding:13px;width:100%;border-radius:12px;font-weight:700;margin-top:10px;cursor:pointer}
+.cart{position:fixed;bottom:15px;left:15px;right:15px;background:#0a1f44;color:#fff;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center}
+.cart button{background:#ff6b00;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:700}
+.hidden{display:none}
+.status{padding:8px;border-radius:10px;background:#fff3cd;text-align:center;font-weight:700;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎓 GCTU CAMPUS HUB</h1>
+<p>Chop & Learn • Tesano Campus</p>
+</header>
+
+<div class="nav">
+<button class="btn-food btn-active" onclick="show('food',this)">🍛 ChopFast - Order Food</button>
+<button class="btn-study" onclick="show('study',this)">🤖 Study Buddy</button>
+</div>
+
+<div class="container">
+<!-- FOOD -->
+<div id="food">
+<div class="card">
+<h2>🔥 Today's Vendors</h2>
+<p style="margin-top:6px;color:#666">Order before break. Pick up, no queue.</p>
+</div>
+
+<div class="card">
+<div class="vendor">
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=200">
+<div><h3>Mama Esi Waakye Joint</h3><span class="badge">● Open • 5 min walk</span></div>
+</div>
+<div class="menu-item"><span><b>Waakye + Chicken</b><br><small>With spaghetti, gari</small></span><span><b>GHC 30</b> <button onclick="add('Waakye + Chicken',30)">+ Add</button></span></div>
+<div class="menu-item"><span><b>Waakye + Fish</b></span><span><b>GHC 25</b> <button onclick="add('Waakye + Fish',25)">+ Add</button></span></div>
+<div class="menu-item"><span><b>Jollof + Chicken</b></span><span><b>GHC 35</b> <button onclick="add('Jollof + Chicken',35)">+ Add</button></span></div>
+</div>
+
+<div class="card">
+<div class="vendor">
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=200">
+<div><h3>Tesano Shawarma Spot</h3><span class="badge">● Open • Near LT</span></div>
+</div>
+<div class="menu-item"><span><b>Chicken Shawarma</b></span><span><b>GHC 40</b> <button onclick="add('Chicken Shawarma',40)">+ Add</button></span></div>
+<div class="menu-item"><span><b>Beef Shawarma + Drink</b></span><span><b>GHC 50</b> <button onclick="add('Beef Shawarma + Drink',50)">+ Add</button></span></div>
+</div>
+
+<div class="card">
+<h3>🕐 Pickup Time</h3>
+<select id="pickup">
+<option>10:30 Break</option>
+<option>12:30 Break</option>
+<option>2:30 Break</option>
+<option>4:30 After Lectures</option>
+</select>
+<input id="name" placeholder="Your Name e.g. Kwame - L200 ICT">
+<div id="orderStatus" class="status hidden">🍳 Order Status: Cooking... Please wait</div>
+</div>
+</div>
+
+<!-- STUDY -->
+<div id="study" class="hidden">
+<div class="card">
+<h2>🤖 GCTU Study Buddy</h2>
+<p style="color:#666;margin-top:6px">Ask any GCTU topic. Get simple explanation + quiz.</p>
+<input id="topic" placeholder="Try: Database Normalization, Photosynthesis, Accounting...">
+<button class="ask-btn" onclick="askAI()">Ask Study Buddy →</button>
+<div id="answer" style="margin-top:15px;line-height:1.6"></div>
+</div>
+<div class="card">
+<h3>🔥 Popular in GCTU:</h3>
+<p style="margin-top:10px"><button onclick="quick('Database Normalization')">Database Normalization</button> <button onclick="quick('Computer Networks')">Computer Networks</button> <button onclick="quick('Accounting')">Accounting</button></p>
+</div>
+</div>
+</div>
+
+<div class="cart"><span id="cartText">🛒 Cart: 0 items • GHC 0</span><button onclick="checkout()">Order on WhatsApp</button></div>
+
+<script>
+let cart=[];
+function show(tab,btn){
+document.getElementById('food').classList.toggle('hidden',tab!=='food');
+document.getElementById('study').classList.toggle('hidden',tab!=='study');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('btn-active'));
+btn.classList.add('btn-active');
+}
+function add(name,price){cart.push({name,price});update();}
+function update(){
+let total=cart.reduce((a,b)=>a+b.price,0);
+document.getElementById('cartText').innerText=`🛒 Cart: ${cart.length} items • GHC ${total}`;
+}
+function checkout(){
+if(cart.length===0){alert('Add food first!');return;}
+let name=document.getElementById('name').value||'GCTU Student';
+let pickup=document.getElementById('pickup').value;
+let total=cart.reduce((a,b)=>a+b.price,0);
+let msg=`Hello ChopFast! I am ${name}. My Order:%0A`+cart.map(c=>`- ${c.name} - GHC ${c.price}`).join('%0A')+`%0A%0ATotal: GHC ${total}%0APickup: ${pickup}`;
+window.open(`https://wa.me/233000000000?text=${msg}`,'_blank');
+let s=document.getElementById('orderStatus');s.classList.remove('hidden');
+setTimeout(()=>{s.innerText='✅ Order Status: READY! Go and pick up, no queue!';s.style.background='#d4edda';},8000);
+}
+function quick(t){document.getElementById('topic').value=t;askAI();}
+function askAI(){
+let t=document.getElementById('topic').value.toLowerCase();
+let box=document.getElementById('answer');
+let html='';
+if(t.includes('database')||t.includes('normal')){
+html=`<b>Database Normalization - Simple:</b><br>It means organizing your database so you don't repeat the same data many times.<br><br><b>Example:</b> Don't write a student's name in 10 tables. Write it once, use Student ID everywhere.<br><br><b>Quick Quiz:</b> What is 1NF? <br>Answer: Each column has only 1 value, no repeating groups.`;
+}else if(t.includes('network')){
+html=`<b>Computer Networks - Simple:</b><br>Computers talking to each other to share files, internet, printers.<br><br><b>Types:</b> LAN = Small area (GCTU Lab), WAN = Big area (Ghana to USA)<br><br><b>Quiz:</b> What does IP Address do? Answer: It's like your house address for your phone/computer.`;
+}else if(t.includes('account')){
+html=`<b>Accounting - Simple:</b><br>Tracking money in and money out of a business.<br><br><b>Golden Rule:</b> Assets = Liabilities + Owner's Equity<br><br><b>Quiz:</b> If you buy Waakye for GHC 30 cash, what decreases? Answer: Cash (Asset) decreases.`;
+}else{
+html=`<b>${document.getElementById('topic').value} - Study Buddy:</b><br>Great topic! Here is how to learn it in 3 steps:<br>1. <b>Definition:</b> What is it in one sentence?<br>2. <b>Example:</b> Give a real GCTU / Ghana example.<br>3. <b>Quiz yourself:</b> Can you explain it to a friend in 1 minute?<br><br>Tip: Break it into small parts and use past questions to practice. You got this! 💪`;
+}
+box.innerHTML=html;
+}
+</script>
+</body>
+</html>
